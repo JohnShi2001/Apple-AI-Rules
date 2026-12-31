@@ -1,0 +1,18 @@
+{
+ "name": "John Tweaks",
+ "description": "DuoBar for jinsb",
+ "packages": [
+  {
+   "id": "com.john.duobar",
+   "name": "DuoBar",
+   "version": "1.0",
+   "author": "34306 (JS port)",
+   "description": "Battery ring in iPhone Duo style around the status bar battery.",
+   "section": "Status Bar",
+   "file": "packages/com.john.duobar-1.0.json",
+   "sha256": "394437b963f226fb5ce5a3ff6e77ea6309e9b883c042b6a6c7fe9339b095cc82",
+   "icon": "icons/com.john.duobar.png"
+  }
+ ],
+ "icon": "icon.png"
+}
