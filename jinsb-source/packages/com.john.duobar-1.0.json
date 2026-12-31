@@ -1,0 +1,20 @@
+{
+ "id": "com.john.duobar",
+ "name": "DuoBar",
+ "version": "1.0",
+ "author": "34306 (JS port)",
+ "description": "Battery ring in iPhone Duo style around the status bar battery.",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Ring size (%)",
+   "kind": "slider",
+   "default": 140,
+   "min": 100,
+   "max": 200,
+   "step": 10
+  }
+ ],
+ "script": "// DuoBar - battery ring around the status bar battery view\nlet on = true;\nfunction level() {\n  const d = cls(\"UIDevice\").currentDevice();\n  d.setBatteryMonitoringEnabled_(true);\n  const l = d.batteryLevel();\n  return l < 0 ? 1 : l;\n}\nfunction apply() {\n  for (const v of views(\"_UIStatusBarBatteryView\")) {\n    let ring = null;\n    for (const s of v.subviews()) if (String(s.accessibilityIdentifier()) === \"duobar\") ring = s;\n    if (!on) { if (ring) ring.removeFromSuperview(); continue; }\n    const f = v.bounds(); const w = f[2], h = f[3];\n    const size = Math.max(w, h) * (pref(\"size\") || 140) / 100;\n    if (!ring) {\n      ring = cls(\"UIView\").alloc().initWithFrame_([0,0,size,size]);\n      ring.setAccessibilityIdentifier_(\"duobar\");\n      ring.setUserInteractionEnabled_(false);\n      v.addSubview_(ring);\n    }\n    ring.setFrame_([(w-size)/2,(h-size)/2,size,size]);\n    const layer = ring.layer();\n    layer.setCornerRadius_(size/2);\n    layer.setBorderWidth_(2);\n    const pct = level();\n    const color = pct <= 0.2 ? cls(\"UIColor\").redColor() : cls(\"UIColor\").greenColor();\n    layer.setBorderColor_(color.CGColor());\n    ring.setAlpha_(0.35 + 0.65 * pct);\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nonPrefs(() => apply());\nevery(5, apply);\n"
+}
